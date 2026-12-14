@@ -54,6 +54,10 @@
         <h2>El caso de Apex Global</h2>
         <p>Un servidor aparece en el inventario. Si mañana se abre una incidencia, ¿quién se ocupa de él y qué contrato lo cubre? Discovery aporta la identidad técnica. La CMDB representa el servidor como un elemento de configuración (CI) y registra sus relaciones. Gestión de Activos añade las responsabilidades, el soporte contratado y las decisiones sobre su ciclo de vida.</p>
         <p>Trabajarás con los datos del tenant asignado en tu correo. Necesitas acceso a CMDB y a Data Automation con permisos para configurar reglas y ejecutar los jobs de normalización y de activos. Abre las consolas en otra pestaña para mantener esta guía a mano.</p>
+        <aside class="theory">
+          <strong>Añade tu nombre al final de cada registro que crees</strong>
+          <p>Sustituye <strong>[tu nombre]</strong> por tu nombre real, por ejemplo <em>Normalización VMware - Ana</em>. Usa el mismo formato en las reglas, filtros, automatizaciones y jobs que crees, aunque las capturas muestren nombres genéricos. Así podrás buscar tu nombre en la consola y reconocer tus registros.</p>
+        </aside>
         <div class="environment-links"><a data-console="helix" target="_blank" rel="noopener">Portal HelixOps.ai</a><a data-console="cmdb" target="_blank" rel="noopener">Abrir CMDB</a><a data-console="automation" target="_blank" rel="noopener">Asset Automation Console</a></div>
       </div>
 
@@ -87,10 +91,10 @@
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/menu-features.png" width="1162" height="656" alt="Menú Configurations abierto en Manage Normalization Rules con Features resaltado"></button><figcaption>En Manage Normalization Rules, elige Features.</figcaption></figure>
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/custom.png" width="3382" height="745" alt="Pestaña Custom de Normalization Features con la lista de reglas y el botón de alta"></button><figcaption>Desde la pestaña Custom puedes crear una regla y verificar su estado. <a href="https://docs.helixops.ai/bin/Service-Management/IT-Service-Management/BMC-Helix-CMDB/ac261/Using/Customizing-normalization/Creating-a-custom-rule/" target="_blank" rel="noopener">Captura y procedimiento de HelixOps.ai</a></figcaption></figure>
           </li>
-          <li><strong>Identifica la regla y selecciona su clase.</strong> En <em>Create Custom rule</em>, completa los campos siguientes. En la pestaña <em>CI</em>, deja <em>Apply To Subclass</em> desmarcado.
+          <li><strong>Identifica la regla y selecciona su clase.</strong> En <em>Create Custom rule</em>, añade tu nombre al final de <em>Rule Name</em> y <em>Group Name</em>. En la pestaña <em>CI</em>, deja <em>Apply To Subclass</em> desmarcado.
             <dl class="field-box">
-              <dt>Rule Name</dt><dd>Categorize VMware Virtual Servers</dd>
-              <dt>Group Name</dt><dd>Workshop CMDB</dd>
+              <dt>Rule Name</dt><dd>Categorize VMware Virtual Servers - <strong>[tu nombre]</strong></dd>
+              <dt>Group Name</dt><dd>Workshop CMDB - <strong>[tu nombre]</strong></dd>
               <dt>Class Name</dt><dd><code>BMC.CORE:BMC_ComputerSystem</code></dd>
             </dl>
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/crear-regla-vmware.png" width="3360" height="1114" alt="Formulario Create Custom rule con el nombre, el grupo, la clase y el botón de llave debajo de Qualifier"></button><figcaption>El botón con la llave debajo de Qualifier abre el constructor de la expresión.</figcaption></figure>
@@ -111,17 +115,17 @@ AND 'isVirtual' = "Yes"</pre></div>
             </div>
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/accion-cti.png" width="1624" height="420" alt="Acción Category con la expresión Hardware entre comillas y la casilla Append desmarcada"></button><figcaption>Así queda la primera acción. Añade otras dos filas para Type e Item.</figcaption></figure>
           </li>
-          <li><strong>Activa y guarda la regla.</strong> Marca <em>Active</em> y pulsa <em>Save</em>. Comprueba en la pestaña <em>Custom</em> que la regla de <em>Workshop CMDB</em> figura como activa.</li>
-          <li><strong>Configura el job de normalización.</strong> En <em>Jobs › Manage Normalization</em>, abre el job de <code>BMC.ADDM</code>. Si todavía no existe, pulsa <em>Create Job</em> y completa estos campos. Guarda con <em>Save</em>.
+          <li><strong>Activa y guarda la regla.</strong> Marca <em>Active</em> y pulsa <em>Save</em>. En la pestaña <em>Custom</em>, filtra por tu nombre y comprueba que tu regla figura como activa.</li>
+          <li><strong>Configura el job de normalización.</strong> En <em>Jobs › Manage Normalization</em>, abre el job de <code>BMC.ADDM</code>. Si todavía no existe, pulsa <em>Create Job</em>, añade tu nombre al final de <em>Job Name</em> y guarda con <em>Save</em>.
             <dl class="field-box">
-              <dt>Job Name</dt><dd>Normalización VMware</dd>
+              <dt>Job Name</dt><dd>Normalización VMware - <strong>[tu nombre]</strong></dd>
               <dt>Dataset Configurations</dt><dd><code>BMC.ADDM</code></dd>
               <dt>Normalization Features Used</dt><dd>Marca <em>Custom</em>.</dd>
               <dt>Schedule</dt><dd>Para una programación semanal, elige <em>Recurrence › Weekly</em> y selecciona el día y la hora.</dd>
             </dl>
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/job-normalizacion.png" width="3454" height="1470" alt="Create Normalization Job con el dataset BMC.ADDM y la función Custom seleccionada"></button><figcaption>Custom habilita las reglas personalizadas para este job de BMC.ADDM.</figcaption></figure>
           </li>
-          <li><strong>Inicia el job y continúa con el taller.</strong> Selecciona el job guardado y pulsa <em>Normalize All Instances</em> para incluir los equipos que ya están cargados. La ejecución puede tardar bastante. Déjala en curso y pasa a <a href="#automatizacion">Asset Automations</a>. Podrás consultar el estado más tarde en el historial del job.</li>
+          <li><strong>Inicia el job y continúa con el taller.</strong> Selecciona el job de <code>BMC.ADDM</code> que acabas de configurar y pulsa <em>Normalize All Instances</em> para incluir los equipos que ya están cargados. La ejecución puede tardar bastante. Déjala en curso y pasa a <a href="#automatizacion">Asset Automations</a>. Podrás consultar el estado más tarde en el historial del job.</li>
         </ol>
       </section>
 
@@ -131,7 +135,7 @@ AND 'isVirtual' = "Yes"</pre></div>
         <aside class="theory"><strong>Propiedad, soporte y cobertura</strong><p>El propietario responde por el ciclo de vida del activo. El grupo de soporte atiende sus incidencias y el contrato identifica la cobertura acordada.</p></aside>
         <p>En Apex Global, <strong>Asset Management</strong> asume la propiedad de gestión de los activos VMware. El contrato de soporte preparado para el ejercicio es <strong>UG2-VMWARE-SUPPORT</strong>, con proveedor CloudImagine. Las tres preguntas que quieres poder responder desde la ficha son quién gestiona el activo, quién presta soporte y qué acuerdo está vinculado.</p>
         <ol class="steps">
-          <li><strong>Crea la automatización.</strong> Abre <a data-console="automation" target="_blank" rel="noopener">Asset Automation Console</a>. En <em>Asset Automations</em>, pulsa <em>Create automation</em>, escribe <em>VMware propiedad y soporte</em> en <em>Name</em> y selecciona <em>Computer System</em> en <em>Asset type</em>.</li>
+          <li><strong>Crea la automatización.</strong> Abre <a data-console="automation" target="_blank" rel="noopener">Asset Automation Console</a>. En <em>Asset Automations</em>, pulsa <em>Create automation</em>, escribe <em>VMware propiedad y soporte - <strong>[tu nombre]</strong></em> en <em>Name</em> y selecciona <em>Computer System</em> en <em>Asset type</em>.</li>
           <li><strong>Construye la expresión de selección.</strong> En <em>Criteria</em>, pulsa <em>Add an expression</em> y busca estos dos atributos en el selector.
             <div class="rule-box"><strong>Criterio de la automatización</strong><dl class="field-box"><dt>Manufacturer Name+</dt><dd>VMware, Inc.</dd><dt>Model Number</dt><dd>VMware Virtual Platform</dd></dl><p>Construye el filtro para que el activo cumpla las dos condiciones a la vez.</p></div>
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/agregar-expresion.png" width="868" height="608" alt="Asset type Computer System y flecha que señala Add an expression"></button><figcaption>Add an expression abre el editor del criterio para Computer System.</figcaption></figure></li>
@@ -140,7 +144,7 @@ AND 'isVirtual' = "Yes"</pre></div>
           <li><strong>Añade al equipo técnico.</strong> Pulsa <em>Add another action</em>. Selecciona <em>Relate people › Support group</em>, el grupo <em>FDO | FDO Operations Support</em> y el rol <em>Supported by</em>.
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/acciones.png" width="1260" height="320" alt="Configuración de las relaciones de propiedad y contrato en Create relationship"></button><figcaption>La captura muestra las dos primeras relaciones. Con el grupo técnico tendrás tres acciones configuradas.</figcaption></figure></li>
           <li><strong>Guarda y activa la automatización.</strong> Pulsa <em>Save</em> y vuelve a la lista de <em>Asset Automations</em>.
-            <div class="rule-box"><strong>Marca la casilla de tu fila y pulsa Enable.</strong><p>Selecciona el cuadrado a la izquierda de <em>VMware propiedad y soporte</em>. Después, pulsa <strong>Enable</strong> en la barra superior.</p></div>
+            <div class="rule-box"><strong>Marca la casilla de tu fila y pulsa Enable.</strong><p>Selecciona el cuadrado a la izquierda de <em>VMware propiedad y soporte - <strong>[tu nombre]</strong></em>. Después, pulsa <strong>Enable</strong> en la barra superior.</p></div>
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/automatizaciones.png" width="596" height="242" alt="Casilla de selección a la izquierda de la fila y barra de acciones con Enable"></button><figcaption>La captura muestra una automatización ya activa. Para activar la tuya, selecciona su casilla y pulsa Enable.</figcaption></figure>
             <p>Abre <em>Automation job console</em> para <a href="#job">ejecutar el job y consultar sus resultados</a>. Después entra en <a href="#monitor">Data Monitor</a> para crear la regla de calidad.</p></li>
         </ol>
@@ -151,11 +155,11 @@ AND 'isVirtual' = "Yes"</pre></div>
         <h2>Aplica la regla a los activos existentes</h2>
         <aside class="theory"><strong>Por qué ejecutar un job de activos</strong><p>El job retroactivo aplica las relaciones a los activos que ya estaban en el inventario. La vista previa permite comprobar qué equipos coinciden con la regla.</p></aside>
         <ol class="steps">
-          <li><strong>Crea el job.</strong> En <em>Automation job console</em>, pulsa <em>Create new job</em> y selecciona <em>VMware propiedad y soporte</em>.</li>
-          <li><strong>Revisa las acciones.</strong> Verás el tipo de activo y las relaciones de la automatización. Dale un nombre al job. Deja vacía la cualificación adicional para incluir todos los activos que cumplan el criterio y mantén desactivada la eliminación de relaciones anteriores.
+          <li><strong>Crea el job.</strong> En <em>Automation job console</em>, pulsa <em>Create new job</em> y selecciona <em>VMware propiedad y soporte - <strong>[tu nombre]</strong></em>.</li>
+          <li><strong>Revisa las acciones.</strong> Verás el tipo de activo y las relaciones de la automatización. En <em>Job name</em>, escribe <em>Relaciones VMware - <strong>[tu nombre]</strong></em>. Deja vacía la cualificación adicional para incluir todos los activos que cumplan el criterio y mantén desactivada la eliminación de relaciones anteriores.
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/nuevo-job.png" width="1000" height="190" alt="Resumen de un job con grupos y roles Supported by y Owned by"></button><figcaption>El resumen muestra los roles Supported by y Owned by. Tu job incluirá también la relación con el contrato.</figcaption></figure></li>
           <li><strong>Ejecuta Preview.</strong> Revisa el total y los nombres en <code>BMC.ASSET</code>. Elige uno de los equipos de la vista previa para consultar sus relaciones cuando termine el job.</li>
-          <li><strong>Pulsa Run Job.</strong> En <em>Automation job console</em>, localiza tu fila y consulta las columnas <em>Status</em> y <em>Progression</em>. Puedes pasar a <a href="#monitor">Data Monitor</a> mientras el job se ejecuta.
+          <li><strong>Pulsa Run Job.</strong> En <em>Automation job console</em>, busca <em>Relaciones VMware - <strong>[tu nombre]</strong></em> y consulta las columnas <em>Status</em> y <em>Progression</em>. Puedes pasar a <a href="#monitor">Data Monitor</a> mientras el job se ejecuta.
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/ejecucion.png" width="1705" height="339" alt="Job creado, estado In Progress y contador de progreso 0 de 199"></button><figcaption>El aviso confirma la creación. En ese momento se habían procesado 0 de 199 candidatos. La ficha del activo permite verificar el efecto final.</figcaption></figure></li>
           <li><strong>Consulta el resultado del job.</strong> Una vez finalizado, abre en Asset Console un equipo de la vista previa. En sus relaciones encontrarás el grupo propietario, el contrato de soporte y el equipo técnico. Si el job indica un fallo, abre <em>Logs</em> y localiza la ejecución por nombre y hora.</li>
         </ol>
@@ -169,7 +173,7 @@ AND 'isVirtual' = "Yes"</pre></div>
           <li><strong>Abre Data Monitor.</strong> En <a data-console="automation" target="_blank" rel="noopener">Data Automation</a>, haz clic en <em>Data Monitor</em> y después en <em>New monitoring rule</em>.</li>
           <li><strong>Rellena el formulario.</strong> Configura una revisión semanal de los sistemas VMware que carecen de número de serie.
             <dl class="field-box">
-              <dt>Name</dt><dd>VMware - Missing Serial Number</dd>
+              <dt>Name</dt><dd>VMware - Missing Serial Number - <strong>[tu nombre]</strong></dd>
               <dt>Description</dt><dd>Detectar equipos VMware sin número de serie para revisar el dato en Discovery.</dd>
               <dt>Frequency</dt><dd>Weekly</dd>
               <dt>Priority</dt><dd>Medium</dd>
@@ -177,11 +181,11 @@ AND 'isVirtual' = "Yes"</pre></div>
               <dt>Class type</dt><dd>CI</dd>
               <dt>Class name</dt><dd><code>BMC.CORE:BMC_ComputerSystem</code></dd>
             </dl>
-            <figure><button class="capture" type="button"><img loading="lazy" src="assets/monitor.png" width="791" height="460" alt="Campos de New monitoring rule con Weekly, Medium, CMDB y la clase Computer System"></button><figcaption>La captura corresponde a la regla de categorización. Para este ejercicio, usa VMware - Missing Serial Number en Name.</figcaption></figure></li>
+            <figure><button class="capture" type="button"><img loading="lazy" src="assets/monitor.png" width="791" height="460" alt="Campos de New monitoring rule con Weekly, Medium, CMDB y la clase Computer System"></button><figcaption>La captura corresponde a la regla de categorización. Para este ejercicio, utiliza el nombre indicado en el formulario de arriba y añade tu nombre al final.</figcaption></figure></li>
           <li><strong>Define Criteria y guarda la regla.</strong>
             <div class="rule-box"><strong>Criterio de monitorización</strong><p>Usa <code>ManufacturerName</code> para incluir los fabricantes cuyo nombre empiece por VMware y <code>SerialNumber</code> para seleccionar equipos con el número de serie vacío. Elige el valor nulo en el constructor.</p></div>
             <p>Selecciona <em>Basic</em> en <em>Rule type</em>, deja <em>Automate data fix</em> desactivado y pulsa <em>Save</em>.</p></li>
-          <li><strong>Selecciona la fila y pulsa Enable.</strong> En la lista de Data Monitor, marca la casilla a la izquierda de <em>VMware - Missing Serial Number</em> y pulsa <em>Enable</em> en la barra superior.
+          <li><strong>Selecciona la fila y pulsa Enable.</strong> En la lista de Data Monitor, marca la casilla a la izquierda de <em>VMware - Missing Serial Number - <strong>[tu nombre]</strong></em> y pulsa <em>Enable</em> en la barra superior.
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/activar.png" width="900" height="314" alt="Regla de Data Monitor seleccionada mediante su casilla y acción Enable en la barra"></button><figcaption>Enable activa la regla de monitorización seleccionada.</figcaption></figure></li>
           <li><strong>Ejecuta la regla ahora.</strong> En esa misma fila, pulsa los tres puntos del extremo derecho y elige <em>Run now</em>.
             <figure><button class="capture" type="button"><img loading="lazy" src="assets/menu-monitor.png" width="854" height="516" alt="Menú de los tres puntos de Data Monitor con Run now, View results y View insights"></button><figcaption>Run now inicia la evaluación sin esperar a la siguiente ejecución semanal.</figcaption></figure></li>
