@@ -114,7 +114,10 @@ body:has(dialog[open]) { overflow: hidden }
 .dialog-banner p { font-size: 1.25rem; font-weight: 650; margin-top: .3rem; letter-spacing: -.03em }
 #tenant-form { padding: 1.7rem 2rem 2rem }
 #tenant-form h2 { font-size: 1.9rem }
-#tenant-description { margin: .7rem 0 1.25rem }
+#tenant-description { margin: .7rem 0 .85rem }
+#tenant-example { margin-bottom: 1.15rem; padding: .8rem 1rem; background: #edf3fa; border-radius: .55rem; font-size: .94rem }
+#tenant-example code { display: block; margin-top: .3rem; padding: 0; background: transparent; color: var(--ink); overflow-wrap: anywhere }
+#tenant-example mark { color: white; background: var(--ink); border-radius: .2rem; padding: .1rem .18rem; font-weight: 700 }
 label { display: block; font-size: .92rem; font-weight: 650; margin-bottom: .4rem }
 input { width: 100%; color: var(--ink); border: 1px solid #889bb0; border-radius: .45rem; padding: .55rem .75rem }
 .small { font-size: .86rem; line-height: 1.5; color: var(--muted); margin: .7rem 0 }

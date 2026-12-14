@@ -211,9 +211,13 @@ AND 'SerialNumber' = NULL</pre><p>El prefijo admite variantes del fabricante. El
     <div class="dialog-banner"><div class="identity"><strong class="wordmark">HelixOps.ai</strong><span>User Group II</span></div><p>Laboratorio de CMDB</p></div>
     <form id="tenant-form" novalidate>
       <h2 id="tenant-title">Accede a tu entorno</h2>
-      <p id="tenant-description">Introduce las cuatro cifras de tu tenant o pega la URL del portal HelixOps.ai que recibiste por correo.</p>
+      <p id="tenant-description">Busca en la URL de tu correo las cuatro cifras que siguen a <strong>helixusergroup</strong>. Ese es tu ID de tenant.</p>
+      <div id="tenant-example">
+        <p>En este ejemplo, el ID es <strong>4401</strong>. El sufijo <strong>#1</strong> queda fuera del ID.</p>
+        <code>https://helixusergroup<mark>4401</mark><wbr>-itom-demo.onbmc.com#1</code>
+      </div>
       <label for="tenant-input">ID o URL del tenant</label>
-      <input id="tenant-input" name="tenant" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cuatro cifras o URL del correo" aria-describedby="tenant-hint tenant-error" required autofocus>
+      <input id="tenant-input" name="tenant" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tu ID o la URL completa del correo" aria-describedby="tenant-example tenant-hint tenant-error" required autofocus>
       <p id="tenant-hint" class="small">Tu selección se guarda en este navegador. Puedes cambiarla desde la cabecera.</p>
       <p id="tenant-error" class="error" role="alert"></p>
       <div class="form-actions"><button type="submit" class="primary">Abrir la guía</button><button type="button" class="secondary" id="cancel-tenant" hidden>Cancelar</button></div>
